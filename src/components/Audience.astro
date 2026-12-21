@@ -1,0 +1,132 @@
+---
+// Block 3 «Для кого свято» — replaces the grid of 9 cards (R-003, I-007). Tabs with arrow keys; without JS all panels are shown.
+import { Picture } from "astro:assets";
+import Channel from "./Channel.astro";
+import FutureLink from "./FutureLink.astro";
+import { audiences, FUTURE_NOTE } from "../data/site";
+
+const actionLabel = { bot: "Ціни в Telegram-боті", viber: "Написати у Viber", call: "Подзвонити" } as const;
+const secondKind = { bot: "viber", viber: "bot", call: "viber" } as const;
+---
+<section id="dlya-koho" class="aud section" aria-labelledby="aud-title" data-rec="R-003">
+  <div class="container">
+    <h2 id="aud-title" class="h2 aud__title">Для кого свято</h2>
+
+    <div class="aud__tabs" role="tablist" aria-label="Для кого свято" data-tabs>
+      {audiences.map((a, i) => (
+        <button
+          class="aud__tab"
+          type="button"
+          role="tab"
+          id={`tab-${a.id}`}
+          aria-controls={`panel-${a.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >{a.tab}</button>
+      ))}
+    </div>
+
+    <div class="aud__panels">
+      {audiences.map((a, i) => (
+        <div class="aud__panel" role="tabpanel" id={`panel-${a.id}`} aria-labelledby={`tab-${a.id}`} data-active={i === 0 ? "true" : "false"} tabindex="0">
+          <figure class="aud__photo">
+            <Picture src={a.img} alt={a.alt} formats={["avif", "webp"]} widths={[360, 560, 820]} sizes="(min-width: 1024px) 520px, 100vw" loading="lazy" />
+            <figcaption>{a.caption}</figcaption>
+          </figure>
+          <div class="aud__body">
+            <h3 class="aud__name"><span class="aud__who">{a.tab}.</span> {a.title}</h3>
+            <p class="aud__intro">{a.intro}</p>
+            <ul class="aud__list">
+              {a.formats.map((f) => <li>{f}</li>)}
+            </ul>
+            <div class="aud__actions">
+              <Channel kind={a.action} variant="primary" tone="light" label={actionLabel[a.action]} rec="R-005" />
+              <Channel kind={secondKind[a.action]} tone="light" />
+            </div>
+            <p class="aud__more"><FutureLink note={FUTURE_NOTE}>{a.future}</FutureLink></p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .aud { background: var(--color-bg); }
+  .aud__title { margin-bottom: var(--space-4); }
+
+  .aud__tabs { display: none; }
+  :global(.js) .aud__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  .aud__tab {
+    position: relative;
+    min-height: var(--tap);
+    padding: var(--space-1) 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font: 800 clamp(1.75rem, 1.2rem + 2.2vw, 3.5rem) / 1 var(--font-display);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: color 200ms var(--ease-out);
+  }
+  .aud__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms var(--ease-out);
+  }
+  .aud__tab:hover { color: var(--color-text); }
+  .aud__tab[aria-selected="true"] { color: var(--color-text); }
+  .aud__tab[aria-selected="true"]::after { transform: scaleX(1); }
+  .aud__tab:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 4px; transition: none; }
+
+  .aud__panels { display: grid; gap: var(--space-6); }
+  :global(.js) .aud__panels { gap: 0; }
+  :global(.js) .aud__panel { grid-area: 1 / 1; }
+  :global(.js) .aud__panel[data-active="false"] { visibility: hidden; opacity: 0; transform: translateY(8px); pointer-events: none; }
+  :global(.js) .aud__panel { transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 0s; }
+  :global(.js) .aud__panel[data-active="false"] { transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out), visibility 0s linear 120ms; }
+  .aud__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+  .aud__panel:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 6px; }
+
+  .aud__photo { margin: 0; min-width: 0; }
+  .aud__photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .aud__photo figcaption { margin-top: var(--space-1); font-size: var(--fs-small); color: var(--color-muted); }
+
+  .aud__body { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+  .aud__name { margin: 0; font: 800 var(--fs-display-m) / var(--lh-display-m) var(--font-display); overflow-wrap: break-word; }
+  :global(.js) .aud__who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .aud__intro { margin: 0; font-size: var(--fs-lead); line-height: 1.45; max-width: 42ch; }
+  .aud__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .aud__list li { padding: 0.8rem 0; border-bottom: 1px solid var(--color-line); font-size: var(--fs-body); }
+  .aud__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-1); }
+  .aud__more { margin: 0; }
+
+  @media (max-width: 767px) {
+    .aud__photo { max-width: 420px; }
+    .aud__photo :global(img) { aspect-ratio: 5 / 4; }
+  }
+  @media (min-width: 768px) {
+    :global(.js) .aud__tabs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+    .aud__panel { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .aud__photo { grid-column: 1 / 6; }
+    .aud__body { grid-column: 7 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aud__tab::after, :global(.js) .aud__panel, :global(.js) .aud__panel[data-active="false"] { transition: none; }
+    :global(.js) .aud__panel[data-active="false"] { transform: none; }
+  }
+</style>

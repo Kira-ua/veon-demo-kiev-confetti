@@ -1,0 +1,172 @@
+---
+// Block 1 «Афіша»: violet field, H1 over everything, place line, one main action + two channels, ribbon «У ролях».
+// Main action slot: ≤ 767 «Подзвонити», ≥ 768 «Ціни і бронювання в Telegram-боті» (two groups, one hidden: focus order = visual order).
+import { Picture } from "astro:assets";
+import Channel from "./Channel.astro";
+import { troupe, placeLine } from "../data/site";
+
+const cast = troupe.slice(0, 3);
+---
+<section id="hero" class="hero on-dark" data-rec="R-001,R-007,S-R001,G-R003,G-R004,G-R005">
+  <div class="container hero__grid">
+    <h1 class="hero__title">Дитячі свята в Києві: аніматори й шоу приїдуть до вас</h1>
+
+    <div class="hero__copy">
+      <p class="hero__lead">Аніматори-персонажі, ведучі, шоу і майстер-класи від студії свят CONFETTI — вже 11 років.</p>
+
+      <div class="hero__actions hero__actions--phone">
+        <Channel kind="call" variant="primary" tone="dark" wide burst rec="R-001" />
+        <div class="hero__pair">
+          <Channel kind="bot" tone="dark" label="Ціни в Telegram-боті" rec="R-002,R-005" />
+          <Channel kind="viber" tone="dark" rec="R-005" />
+        </div>
+      </div>
+      <div class="hero__actions hero__actions--desk">
+        <Channel kind="bot" variant="primary" tone="dark" label="Ціни і бронювання в Telegram-боті" burst rec="R-001,R-002,R-005" />
+        <div class="hero__pair">
+          <Channel kind="call" tone="dark" />
+          <Channel kind="viber" tone="dark" rec="R-005" />
+        </div>
+      </div>
+      <p class="hero__place" data-rec="R-008">{placeLine}</p>
+    </div>
+
+    <ul class="hero__troupe" aria-label="У ролях" data-rec="R-009,S-R004">
+      {cast.map((h, i) => (
+        <li class="troupe-card" style={`--i:${i}`}>
+          <figure>
+            <Picture
+              src={h.img}
+              alt={h.alt}
+              formats={["avif", "webp"]}
+              widths={[300, 420, 640]}
+              sizes="(min-width: 1200px) 290px, (min-width: 1024px) 240px, (min-width: 768px) 34vw, (min-width: 560px) 46vw, 72vw"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : "auto"}
+              decoding={i === 0 ? "sync" : "async"}
+            />
+            <figcaption>{h.name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 2;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding-block: var(--space-4) var(--space-4);
+  }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .hero__title {
+    margin: 0;
+    font: 800 var(--fs-display-xl) / var(--lh-display-xl) var(--font-display);
+    letter-spacing: 0;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .hero__copy { display: grid; gap: var(--space-2); min-width: 0; }
+  .hero__lead { margin: 0; font-size: var(--fs-lead); line-height: 1.45; max-width: 34ch; }
+  .hero__place {
+    position: relative;
+    margin: var(--space-1) 0 0;
+    padding-left: 1.4rem;
+    color: var(--color-on-primary-muted);
+    font-size: var(--fs-body);
+    line-height: 1.45;
+    max-width: 40ch;
+  }
+  .hero__place::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.6rem; height: 0.6rem; background: var(--color-accent); }
+  .hero__actions { display: grid; gap: 12px; margin-top: var(--space-1); }
+  .hero__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hero__pair :global(.btn) { padding-inline: 0.75rem; font-size: 1rem; }
+  .hero__actions--desk { display: none; }
+
+  /* ribbon «У ролях»: swipe on phone with the next card peeking */
+  .hero__troupe {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 72vw;
+    gap: 12px;
+    list-style: none;
+    margin: var(--space-2) calc(-1 * var(--space)) 0;
+    padding: 0 var(--space) var(--space-1);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space);
+    scrollbar-width: none;
+  }
+  .hero__troupe::-webkit-scrollbar { display: none; }
+  .troupe-card { scroll-snap-align: start; min-width: 0; }
+  .troupe-card figure { margin: 0; }
+  .troupe-card :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-primary-hover); }
+  .troupe-card figcaption { margin-top: 0.6rem; font: 800 1.5rem/1.05 var(--font-display); color: var(--color-on-primary); }
+
+  @media (min-width: 560px) {
+    .hero__troupe { grid-auto-columns: 46vw; }
+    .hero__pair { max-width: 460px; }
+    .hero__actions--phone .btn--wide { max-width: 460px; }
+  }
+
+  @media (min-width: 768px) {
+    .hero { padding-block: var(--space-5) var(--space-5); }
+    .hero__actions--phone { display: none; }
+    .hero__actions--desk { display: grid; justify-items: start; }
+    .hero__actions--desk .hero__pair { display: flex; flex-wrap: wrap; }
+    .hero__pair :global(.btn) { padding-inline: 1.35rem; font-size: 1.0625rem; }
+    .hero__troupe { grid-auto-columns: 34vw; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--space-5) 0; }
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: var(--space-4);
+      align-items: start;
+    }
+    .hero__title { grid-column: 1 / -1; }
+    .hero__copy { grid-column: 1 / 6; gap: var(--space-3); padding-bottom: var(--space-6); }
+    .hero__troupe {
+      grid-column: 6 / -1;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      gap: var(--gutter);
+      margin: 0 0 -5.75rem;
+      align-self: end;
+      align-items: end;
+      padding: 0;
+      overflow: visible;
+    }
+    /* step on top only: bottoms aligned, every photo crosses the seam by ~50px, captions in one row on the night band */
+    .troupe-card:nth-child(1) :global(img) { aspect-ratio: 5 / 6; }
+    .troupe-card:nth-child(3) :global(img) { aspect-ratio: 9 / 11; }
+    .troupe-card figcaption { font-size: 1.75rem; line-height: 1.05; height: 2.4rem; margin-top: 0.6rem; white-space: nowrap; }
+  }
+  @media (min-width: 1200px) {
+    .hero__copy { grid-column: 1 / 5; }
+    .hero__troupe { grid-column: 5 / -1; }
+    .hero__actions--desk .hero__pair { flex-wrap: nowrap; }
+  }
+
+  /* effect 1 — the troupe walks on stage (transform/opacity only; LCP photo only moves) */
+  @keyframes troupe-in { from { opacity: 0; transform: translateX(var(--troupe-shift)); } }
+  @keyframes troupe-in-lcp { from { transform: translateX(var(--troupe-shift)); } }
+  .troupe-card { --troupe-shift: 12px; }
+  :global(.js) .troupe-card:nth-child(-n + 2) { animation: troupe-in 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 90ms); }
+  :global(.js) .troupe-card:first-child { animation-name: troupe-in-lcp; }
+  @media (min-width: 1024px) {
+    .troupe-card { --troupe-shift: 24px; }
+    :global(.js) .troupe-card { animation: troupe-in 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 90ms); }
+    :global(.js) .troupe-card:first-child { animation-name: troupe-in-lcp; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .troupe-card, :global(.js) .troupe-card:first-child { animation: none; }
+  }
+</style>

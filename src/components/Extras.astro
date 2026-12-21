@@ -1,0 +1,46 @@
+---
+// Block 6 «Додатково до свята»: no cards — the list is set as one run of display type, each item a future page.
+import FutureLink from "./FutureLink.astro";
+import { extras, FUTURE_NOTE } from "../data/site";
+---
+<section id="dodatkovo" class="extras section" aria-labelledby="extras-title">
+  <div class="container extras__grid">
+    <h2 id="extras-title" class="h2 extras__title">Додатково до свята</h2>
+    <p class="extras__run">
+      {extras.map((e, i) => (
+        <Fragment><FutureLink class:list={["extras__item", { "extras__item--keep": !e.includes(" ") }]} note={FUTURE_NOTE}>{e}</FutureLink>{i < extras.length - 1 ? ", " : "."}</Fragment>
+      ))}
+    </p>
+    <p class="extras__note">Усе це можна додати до свята: запитайте в Telegram-боті чи у Viber.</p>
+  </div>
+</section>
+
+<style>
+  .extras { background: var(--color-bg); }
+  .extras__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .extras__run {
+    margin: 0;
+    font: 800 clamp(2.5rem, 1.9rem + 2.4vw, 4rem) / 1.08 var(--font-display);
+    color: var(--color-text);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .extras__run :global(.extras__item) {
+    display: inline;
+    font-weight: 800;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+    text-decoration-color: var(--color-on-primary-muted);
+    transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out);
+  }
+  .extras__run :global(.extras__item--keep) { white-space: nowrap; }
+  .extras__run :global(.extras__item:hover) { color: var(--color-primary); text-decoration-color: var(--color-primary); }
+  .extras__note { margin: 0; color: var(--color-muted); max-width: 48ch; }
+
+  @media (min-width: 1024px) {
+    .extras__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .extras__title { grid-column: 1 / 5; }
+    .extras__run { grid-column: 5 / -1; }
+    .extras__note { grid-column: 5 / -1; }
+  }
+</style>

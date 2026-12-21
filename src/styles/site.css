@@ -1,0 +1,81 @@
+/* Client layer over the neutral base: shared pieces used by several blocks. Colours and fonts only through tokens. */
+html { scrollbar-color: var(--color-primary) var(--color-bg); }
+/* focus ring per band: violet on light surfaces, yellow on violet/night */
+:focus-visible { outline-color: var(--color-focus-light); }
+.on-dark :focus-visible { outline-color: var(--color-focus-dark); }
+button:disabled, [aria-disabled="true"]:not(.future-link) { cursor: not-allowed; opacity: 0.55; }
+body { font-size: var(--fs-body); }
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+.h2 {
+  margin: 0;
+  font: 800 var(--fs-display-l) / var(--lh-display-l) var(--font-display);
+  letter-spacing: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.section { padding-block: var(--space-section); }
+.text-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  border-radius: 2px;
+}
+.text-link:hover { text-decoration-color: var(--color-primary); }
+.text-link:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 3px; }
+
+/* FutureLink — looks like an ordinary link, explains itself on hover/focus («Розділ у розробці») */
+.future-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  border-radius: 2px;
+}
+.future-link:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 3px; }
+.on-dark .future-link:focus-visible { outline-color: var(--color-focus-dark); }
+.future-link__note[aria-hidden="true"] {
+  font: 400 0.8125rem/1.2 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-text);
+  color: var(--color-on-primary);
+}
+/* anchored to the start of the link; rendered only while shown, nudged back on screen by ui.ts */
+.future-link__note[aria-hidden="true"] { display: none; left: 0; transform: none; }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note, .future-link[data-open="true"] .future-link__note { display: block; opacity: 1; transform: none; animation: note-in 200ms var(--ease-out); }
+@media (min-width: 1024px) { .future-link--end .future-link__note[aria-hidden="true"] { left: auto; right: 0; } }
+@keyframes note-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .future-link:hover .future-link__note, .future-link:focus-visible .future-link__note, .future-link[data-open="true"] .future-link__note { animation: none; } }
+.on-dark .future-link__note[aria-hidden="true"] { background: var(--color-on-primary); color: var(--color-text); }
+
+/* effect 2 — confetti dots from the main button (added by src/scripts/ui.ts) */
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  opacity: 0;
+  background: var(--dot, var(--color-accent));
+}
+.burst i:nth-child(3n + 1) { --dot: var(--color-accent); }
+.burst i:nth-child(3n + 2) { --dot: var(--color-on-primary-muted); }
+.burst i:nth-child(3n) { --dot: var(--color-on-primary); }
+.btn--on-light .burst i:nth-child(3n), .btn--on-accent .burst i:nth-child(3n) { --dot: var(--color-primary); }
+.is-bursting .burst i { animation: confetti-dot 450ms var(--ease-out) both; }
+@keyframes confetti-dot {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst { display: none; }
+}

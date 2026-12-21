@@ -1,0 +1,85 @@
+---
+// A real contact channel as a button: always a word + icon (R-005). Only client channels from client.json.
+// variant: primary (fill) | secondary (2px outline) · tone: dark (on violet/night), light (on white), accent (on yellow)
+// burst: confetti-dot reaction (effect 2), only on the main button of a screen.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+
+type Kind = "call" | "bot" | "viber" | "instagram";
+interface Props {
+  kind: Kind;
+  label?: string;
+  variant?: "primary" | "secondary";
+  tone?: "dark" | "light" | "accent";
+  burst?: boolean;
+  wide?: boolean;
+  rec?: string;
+  class?: string;
+}
+const { kind, label, variant = "secondary", tone = "light", burst = false, wide = false, rec, class: cls } = Astro.props;
+
+const map = {
+  call: { href: contacts.phoneHref, icon: "phone", text: "Подзвонити", external: false },
+  bot: { href: contacts.bot, icon: "telegram", text: "Telegram-бот", external: true },
+  viber: { href: contacts.viber, icon: "viber", text: "Viber", external: false },
+  instagram: { href: contacts.instagram, icon: "instagram", text: "Instagram", external: true },
+} as const;
+const m = map[kind];
+---
+<a
+  class:list={["btn", `btn--${variant}`, `btn--on-${tone}`, { "btn--wide": wide, "js-burst": burst }, cls]}
+  href={m.href}
+  data-rec={rec}
+  data-channel={kind}
+  {...(m.external ? { target: "_blank", rel: "noopener" } : {})}
+>
+  <Icon name={m.icon} />
+  <span>{label ?? m.text}</span>
+</a>
+
+<style>
+  .btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-text);
+    --btn-line: var(--color-primary);
+    --btn-ring: var(--color-focus-light);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.7rem 1.35rem;
+    border: 2px solid var(--btn-line);
+    border-radius: var(--radius);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font: 600 1.0625rem/1.2 var(--font-body);
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .btn .icon { flex: none; }
+  .btn:focus-visible { transform: scale(0.98); }
+  .btn:focus-visible { outline: 3px solid var(--btn-ring); outline-offset: 3px; transition: none; }
+  .btn--wide { width: 100%; }
+  @media (max-width: 767px) { .btn { min-height: 52px; } .btn--wide { min-height: 56px; } }
+
+  /* on violet / night */
+  .btn--on-dark { --btn-ring: var(--color-focus-dark); --btn-fg: var(--color-on-primary); --btn-line: var(--color-on-primary-muted); }
+  .btn--on-dark.btn--primary { --btn-bg: var(--color-accent); --btn-line: var(--color-accent); --btn-fg: var(--color-on-accent); }
+  .btn--on-dark.btn--primary:hover { --btn-bg: var(--color-accent-hover); --btn-line: var(--color-accent-hover); }
+  .btn--on-dark.btn--secondary:hover { --btn-line: var(--color-on-primary); }
+
+  /* on white */
+  .btn--on-light.btn--primary { --btn-bg: var(--color-primary); --btn-line: var(--color-primary); --btn-fg: var(--color-on-primary); }
+  .btn--on-light.btn--primary:hover { --btn-bg: var(--color-primary-hover); --btn-line: var(--color-primary-hover); }
+  .btn--on-light.btn--secondary:hover { --btn-line: var(--color-text); }
+
+  /* on yellow */
+  .btn--on-accent { --btn-ring: var(--color-focus-light); --btn-line: var(--color-text); }
+  .btn--on-accent.btn--primary { --btn-bg: var(--color-primary); --btn-line: var(--color-primary); --btn-fg: var(--color-on-primary); }
+  .btn--on-accent.btn--primary:hover { --btn-bg: var(--color-primary-hover); --btn-line: var(--color-primary-hover); }
+  .btn--on-accent.btn--secondary:hover { --btn-line: var(--color-primary); }
+</style>

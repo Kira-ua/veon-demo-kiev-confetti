@@ -1,0 +1,73 @@
+---
+// White footer: original logo, three columns, channels as words, © 2016–2026 (C-F001).
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, mainNav, footerMore, FUTURE_NOTE } from "../data/site";
+---
+<footer class="foot">
+  <div class="container foot__grid">
+    <a class="foot__logo" href="#top" aria-label="CONFETTI, студія свят — на початок сторінки">
+      <img src="images/logo2.png" alt="" width="1465" height="723" decoding="async" />
+    </a>
+
+    <nav class="foot__col" aria-label="Розділи сайту">
+      <p class="foot__head">Розділи</p>
+      <ul>
+        {mainNav.map((item) => (
+          <li>{item.href ? <a href={item.href} data-tab-link={item.tab}>{item.label}</a> : <FutureLink note={FUTURE_NOTE}>{item.label}</FutureLink>}</li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="foot__col" aria-label="Інше">
+      <p class="foot__head">Ще</p>
+      <ul>
+        {footerMore.map((item) => (
+          <li>{item.href ? <a href={item.href} data-tab-link={item.tab}>{item.label}</a> : <FutureLink note={FUTURE_NOTE}>{item.label}</FutureLink>}</li>
+        ))}
+        <li><span class="foot__lang">Мова сайту: <span aria-current="true">UA</span> <FutureLink note={FUTURE_NOTE}><span lang="ru">RU</span></FutureLink></span></li>
+      </ul>
+    </nav>
+
+    <div class="foot__col">
+      <p class="foot__head">Зв'язок</p>
+      <ul class="foot__channels">
+        <li><a href={contacts.phoneHref}><Icon name="phone" size={18} /><span>{contacts.phoneText}</span></a></li>
+        <li><a href={contacts.viber}><Icon name="viber" size={18} /><span>Viber</span></a></li>
+        <li><a href={contacts.bot} target="_blank" rel="noopener"><Icon name="telegram" size={18} /><span>Telegram-бот {contacts.botHandle}</span></a></li>
+        <li><a href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} /><span>Instagram</span></a></li>
+        <li><a href={contacts.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={18} /><span>Facebook</span></a></li>
+      </ul>
+    </div>
+
+    <p class="foot__copy">© 2016–2026 Конфетті. Студія свят у Києві та Київській області.</p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--color-bg); color: var(--color-text); padding-block: var(--space-6) var(--space-4); border-top: 1px solid var(--color-line); }
+  .foot__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .foot__logo { justify-self: start; border-radius: var(--radius); }
+  .foot__logo img { height: 64px; width: auto; }
+  .foot__logo:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 3px; }
+  .foot__head { margin: 0 0 var(--space-1); font: 600 var(--fs-small) / 1.4 var(--font-body); color: var(--color-muted); }
+  .foot__col ul { list-style: none; margin: 0; padding: 0; }
+  .foot__col li { min-height: 40px; display: flex; align-items: center; }
+  .foot__col a, .foot__col :global(.future-link) { color: var(--color-text); font-weight: 400; }
+  .foot__col a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; text-decoration: none; border-radius: 2px; }
+  .foot__col a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .foot__col a:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 2px; }
+  .foot__lang { display: inline-flex; gap: 0.4rem; color: var(--color-muted); }
+  .foot__copy { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--color-line); font-size: var(--fs-small); color: var(--color-muted); }
+
+  @media (min-width: 768px) {
+    .foot__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .foot__logo { grid-column: 1 / -1; }
+    .foot__col { grid-column: span 4; }
+    .foot__copy { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .foot__logo { grid-column: 1 / 4; }
+    .foot__col { grid-column: span 3; }
+  }
+</style>

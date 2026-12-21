@@ -1,0 +1,101 @@
+---
+// Block 7 «Як замовити і контакти» — the last line of the poster: the phone number as large as the H1.
+// The three channels are the steps (concept.md §3: no «three numbered steps»).
+import Channel from "./Channel.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, placeLine, FUTURE_NOTE } from "../data/site";
+---
+<section id="kontakty" class="contact on-dark" aria-labelledby="contact-title" data-rec="R-005,R-008,SM-R010">
+  <div class="container contact__grid">
+    <h2 id="contact-title" class="h2 contact__title">Як замовити свято</h2>
+
+    <a class="contact__phone" href={contacts.phoneHref} aria-label={`Подзвонити: ${contacts.phoneText}`}>{contacts.phoneText}</a>
+
+    <ul class="contact__ways">
+      <li>
+        <Channel kind="bot" variant="primary" tone="dark" burst rec="R-002" />
+        <p>Ціни, опис програм і бронювання в два кліки</p>
+      </li>
+      <li>
+        <Channel kind="viber" tone="dark" />
+        <p>Спитати про героя, дату чи програму</p>
+      </li>
+      <li>
+        <Channel kind="call" tone="dark" />
+        <p>Узгодити дату, адресу і деталі свята</p>
+      </li>
+    </ul>
+
+    <div class="contact__meta">
+      <p class="contact__place">{placeLine}.</p>
+      <p class="contact__social">
+        <a class="contact__ig" href={contacts.instagram} target="_blank" rel="noopener" data-rec="R-009">
+          <Icon name="instagram" size={20} /><span>Instagram {contacts.instagramHandle}</span>
+        </a>
+        <span class="contact__ig-note">фото зі свят і персонажів</span>
+      </p>
+      <p class="contact__more"><FutureLink class="future-link--end" note={FUTURE_NOTE}>Відгуки</FutureLink></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding-block: var(--space-section);
+  }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .contact__phone {
+    justify-self: start;
+    color: var(--color-on-primary);
+    font: 800 clamp(2.125rem, 0.2rem + 10vw, 8rem) / 0.92 var(--font-display);
+    white-space: nowrap;
+    text-decoration: none;
+    overflow-wrap: break-word;
+    min-width: 0;
+    border-radius: 2px;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 6px no-repeat;
+    transition: background-size 320ms var(--ease-out);
+  }
+  .contact__phone:hover { background-size: 100% 6px; }
+  .contact__phone:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: 6px; }
+
+  .contact__ways { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .contact__ways li { display: grid; gap: var(--space-1); justify-items: start; }
+  .contact__ways p { margin: 0; color: var(--color-on-primary-muted); max-width: 30ch; }
+
+  .contact__meta { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-line-on-dark); }
+  .contact__meta p { margin: 0; }
+  .contact__place { font-size: var(--fs-lead); max-width: 40ch; }
+  .contact__social { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); color: var(--color-on-primary-muted); }
+  .contact__ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    border-radius: 2px;
+  }
+  .contact__ig:hover { text-decoration-color: var(--color-accent); }
+  .contact__ig:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: 3px; }
+  .contact__more { color: var(--color-on-primary); }
+
+  @media (min-width: 768px) {
+    .contact__ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .contact__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-5); }
+    .contact__title, .contact__phone, .contact__ways { grid-column: 1 / -1; }
+    .contact__meta { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+    .contact__place { grid-column: 1 / 6; }
+    .contact__social { grid-column: 6 / 11; }
+    .contact__more { grid-column: 11 / -1; justify-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) { .contact__phone { transition: none; } }
+</style>

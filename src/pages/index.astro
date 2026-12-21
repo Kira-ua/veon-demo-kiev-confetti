@@ -1,0 +1,63 @@
+---
+// Homepage DEMO «Афіша гастролей» (design/concept.md). Sections and order = veon-concept `sections`.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import NewYear from "../components/NewYear.astro";
+import Audience from "../components/Audience.astro";
+import Troupe from "../components/Troupe.astro";
+import Shows from "../components/Shows.astro";
+import Extras from "../components/Extras.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+import { contacts } from "../data/site";
+
+const title = "Дитячі свята й аніматори в Києві — студія свят CONFETTI";
+const description = "Аніматори-персонажі, ведучі, шоу і майстер-класи з виїздом додому, в садочок і школу по Києву та області. Ціни й бронювання: Telegram-бот, Viber, телефон.";
+
+// Organization + Service; no address (C-F006) and no ratings (no data). url/logo are relative until the domain is chosen.
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#org",
+      name: "CONFETTI, студія свят",
+      alternateName: "Конфетті",
+      logo: "images/logo2.png",
+      telephone: "+380976036768",
+      foundingDate: "2016",
+      sameAs: [contacts.instagram, contacts.facebook, contacts.bot],
+    },
+    {
+      "@type": "Service",
+      name: "Організація дитячих свят: аніматори, ведучі, шоу, майстер-класи",
+      provider: { "@id": "#org" },
+      areaServed: [
+        { "@type": "City", name: "Київ" },
+        { "@type": "AdministrativeArea", name: "Київська область" },
+      ],
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <NewYear />
+  <Audience />
+  <Troupe />
+  <Shows />
+  <Extras />
+  <Contacts />
+  <Footer slot="footer" />
+  <ActionBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/ui.ts";
+</script>

@@ -1,0 +1,66 @@
+/* Hallmark · shape: poster-field hero, troupe index, yellow show band, set-type list, poster finale · genre: playful · theme: custom · job: book · idea: "Афіша гастролей: трупа CONFETTI приїжджає до вас, сцена — ваша вітальня, садочок чи школа" · vibe: "афіша, трупа, виїзд, яскраво, без клипарта"
+ * paper: #FFFFFF + поля #4A1D8C · accent: #FFC83D · display: Alumni Sans · body: Onest · hero: фиолетовое поле с H1 во всю ширину, рядок місця, одна главная кнопка, лента «У ролях» · nav: белая шапка, 7 пунктов + каналы словами; на телефоне нижняя панель · footer: белый, логотип, 3 колонки · imagery: client photos · signature: индекс имён «Склад трупи» с фото на имени
+ * axes: light/condensed-heavy/chromatic-violet · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (motion), kept to five purposeful effects from concept.md, all off under reduced motion */
+/* Hallmark · waive 7b · --color-bg/--color-on-primary #FFFFFF · concept.md «Look»: plain white catalogue blocks against the violet curtain fields, approved palette (priority 2 over Hallmark) */
+/* Hallmark · waive 39b · button.cast__name 72px · the «Склад трупи» index rows are display-type names (signature, concept.md), not marketing buttons; the row height follows the 56px name */
+/* Hallmark · answer F19 · four weights by design (concept.md: Alumni Sans 700/800 for poster lines, Onest 400/600 for text) */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts; «Дизайн-система для FULL»). */
+:root {
+  /* colour */
+  --color-bg: #FFFFFF;
+  --color-text: #1D1030;
+  --color-accent: #FFC83D;
+  --color-primary: #4A1D8C;
+  --color-muted: #5A5068;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-muted: #CDB8F0;
+  --color-night: #1D1030;
+  --color-on-accent: #1D1030;
+  --color-accent-ink: #1D1030;
+  --color-line: rgb(29 16 48 / 0.15);
+  --color-line-on-dark: rgb(255 255 255 / 0.22);
+  --color-accent-hover: color-mix(in srgb, #FFC83D 92%, #1D1030);
+  --color-primary-hover: color-mix(in srgb, #4A1D8C 92%, #1D1030);
+  --color-focus-dark: #FFC83D;
+  --color-focus-light: #4A1D8C;
+
+  /* type */
+  --font-display: "Alumni Sans", "Arial Narrow", sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --fs-display-xl: clamp(3.5rem, 1.95rem + 6.2vw, 7.25rem);
+  --fs-display-l: clamp(2.5rem, 1.571rem + 3.81vw, 5rem);
+  --fs-display-m: clamp(2rem, 1.443rem + 2.286vw, 3.5rem);
+  --fs-lead: clamp(1.25rem, 1.204rem + 0.19vw, 1.375rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --lh-display-xl: 0.92;
+  --lh-display-l: 0.95;
+  --lh-display-m: 1;
+
+  /* space (base 8) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: 7rem;
+  --space-8: 10rem;
+  --space-section: clamp(4.5rem, 2.8rem + 5vw, 7rem);
+  --space: clamp(20px, 5vw, 72px);
+  --gutter: 24px;
+  --container: 1320px;
+
+  /* shape */
+  --radius: 6px;
+  --header-h: 56px;
+  --tap: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+}
+@media (min-width: 768px) {
+  :root { --header-h: 72px; }
+}

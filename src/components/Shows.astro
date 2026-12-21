@@ -1,0 +1,93 @@
+---
+// Block 5 «Шоу і пакети» on yellow. Package lengths from C-103 — durations only, prices stay in the bot (client decision).
+import { Picture } from "astro:assets";
+import Channel from "./Channel.astro";
+import FutureLink from "./FutureLink.astro";
+import photo from "../assets/crops/paperove-shou.jpg";
+import { shows, FUTURE_NOTE } from "../data/site";
+
+const lengths = [
+  { n: "1,5", unit: "години" },
+  { n: "2", unit: "години" },
+  { n: "3", unit: "години" },
+];
+---
+<section id="shou-paketi" class="shows section" aria-labelledby="shows-title" data-rec="R-002">
+  <div class="container shows__grid">
+    <figure class="shows__photo" data-rec="S-R004">
+      <Picture
+        src={photo}
+        alt="Діти граються в хмарі паперових стрічок під час паперового шоу"
+        formats={["avif", "webp"]}
+        widths={[480, 760, 960, 1280]}
+        quality={55}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="lazy"
+      />
+      <figcaption>Паперове шоу</figcaption>
+    </figure>
+
+    <div class="shows__body">
+      <h2 id="shows-title" class="h2">Шоу і готові пакети на 1,5, 2 і 3 години</h2>
+
+      <div class="shows__part">
+        <h3 class="shows__sub">Шоу-програми</h3>
+        <ul class="shows__list">
+          {shows.map((s) => <li>{s}</li>)}
+        </ul>
+        <p class="shows__note">Вони не залишать байдужими ні молодших, ні старших учасників.</p>
+      </div>
+
+      <div class="shows__part">
+        <h3 class="shows__sub">Пакети свят</h3>
+        <ul class="shows__lengths" aria-label="Тривалість пакетів">
+          {lengths.map((l) => (
+            <li><span class="shows__num">{l.n}</span> <span class="shows__unit">{l.unit}</span></li>
+          ))}
+        </ul>
+        <p class="shows__note">Готові програми свята під ключ. Склад і актуальні ціни кожного пакета — у Telegram-боті.</p>
+      </div>
+
+      <div class="shows__actions">
+        <Channel kind="bot" variant="primary" tone="accent" label="Ціни в Telegram-боті" rec="R-002,R-005" />
+        <p class="shows__links">
+          <FutureLink note={FUTURE_NOTE}>Пакети і ціни</FutureLink>
+          <FutureLink note={FUTURE_NOTE}>Шоу-програми</FutureLink>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .shows { background: var(--color-accent); color: var(--color-accent-ink); }
+  .shows__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .shows__photo { margin: 0; min-width: 0; }
+  .shows__photo :global(img) { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+  .shows__photo figcaption { margin-top: var(--space-1); font: 800 1.5rem/1 var(--font-display); }
+  .shows__body { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+  .shows__part { display: grid; gap: var(--space-2); }
+  .shows__sub { margin: 0; font: 600 var(--fs-body) / 1.3 var(--font-body); }
+  .shows__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .shows__list li { padding: 0.5rem 0; border-bottom: 1px solid var(--color-line); font: 800 var(--fs-display-m) / 1.05 var(--font-display); }
+  .shows__lengths { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+  .shows__lengths li { display: flex; align-items: baseline; gap: 0.4rem; }
+  .shows__num { font: 800 var(--fs-display-xl) / 0.85 var(--font-display); }
+  .shows__unit { font: 600 var(--fs-body) / 1 var(--font-body); }
+  @media (max-width: 767px) {
+    .shows__lengths { gap: var(--space-4); }
+    .shows__lengths li { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  }
+  .shows__note { margin: 0; max-width: 44ch; }
+  .shows__actions { display: grid; gap: var(--space-2); justify-items: start; }
+  .shows__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; }
+  .shows :global(.future-link:focus-visible) { outline-color: var(--color-focus-light); }
+
+  @media (min-width: 1024px) {
+    .shows__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+    .shows__photo { grid-column: 1 / 7; display: flex; flex-direction: column; }
+    .shows__photo :global(picture) { flex: 1; display: block; min-height: 0; }
+    .shows__photo :global(img) { height: 100%; aspect-ratio: auto; }
+    .shows__body { grid-column: 8 / -1; }
+  }
+</style>

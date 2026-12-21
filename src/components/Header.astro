@@ -1,0 +1,186 @@
+---
+// White header: logo → top, 7-item menu (R-004), phone as text, channels as words (R-005).
+// Phone ≤ 767: logo, «Дзвінок», «Меню» in 56 px (R-006). Menu works without JS (<details>).
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, mainNav, FUTURE_NOTE } from "../data/site";
+---
+<header class="site-header" data-rec="R-004,R-005,R-006">
+  <div class="site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="CONFETTI, студія свят — на початок сторінки">
+      <img src="images/logo2.png" alt="" width="1465" height="723" decoding="async" />
+    </a>
+
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul class="site-nav__list">
+        {mainNav.map((item) => (
+          <li>
+            {item.href ? <a class="site-nav__link" href={item.href} data-tab-link={item.tab}>{item.label}</a> : <FutureLink class="site-nav__link" note={FUTURE_NOTE}>{item.label}</FutureLink>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phoneHref}>{contacts.phoneText}</a>
+      <a class="hchip" href={contacts.viber}><Icon name="viber" size={18} /><span>Viber</span></a>
+      <a class="hchip hchip--bot" href={contacts.bot} target="_blank" rel="noopener"><Icon name="telegram" size={18} /><span>Telegram-бот</span></a>
+      <span class="lang" aria-label="Мова сайту">
+        <span class="lang__current" aria-current="true">UA</span>
+        <FutureLink class="lang__other future-link--end" note={FUTURE_NOTE}><span lang="ru">RU</span></FutureLink>
+      </span>
+      <a class="hchip hchip--call" href={contacts.phoneHref} aria-label={`Дзвінок: ${contacts.phoneText}`}><Icon name="phone" size={18} /><span>Дзвінок</span></a>
+      <details class="menu">
+        <summary class="hchip menu__toggle"><span class="menu__bars" aria-hidden="true"></span><span>Меню</span></summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню сайту">
+            <ul class="menu__list">
+              {mainNav.map((item) => (
+                <li>
+                  {item.href ? <a class="menu__link" href={item.href} data-tab-link={item.tab}>{item.label}</a> : <FutureLink class="menu__link" note={FUTURE_NOTE}>{item.label}</FutureLink>}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="menu__channels">
+            <a class="menu__phone" href={contacts.phoneHref}>{contacts.phoneText}</a>
+            <a class="hchip" href={contacts.viber}><Icon name="viber" size={18} /><span>Viber</span></a>
+            <a class="hchip" href={contacts.bot} target="_blank" rel="noopener"><Icon name="telegram" size={18} /><span>Telegram-бот</span></a>
+          </div>
+          <p class="menu__lang">Мова сайту: <span aria-current="true">UA</span> <FutureLink note={FUTURE_NOTE}><span lang="ru">RU</span></FutureLink></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: var(--header-h);
+    width: min(100% - 2 * clamp(16px, 2.4vw, 40px), 1440px);
+    margin-inline: auto;
+  }
+  .site-header__logo { display: block; flex: none; border-radius: var(--radius); }
+  .site-header__logo img { height: 40px; width: auto; }
+  @media (min-width: 768px) { .site-header__logo img { height: 48px; } }
+
+  .site-nav { display: none; flex: 1; min-width: 0; }
+  .site-nav__list { display: flex; flex-wrap: nowrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; justify-content: center; }
+  .site-nav :global(.site-nav__link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font: 400 0.9375rem/1.2 var(--font-body);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 0 2px no-repeat;
+    transition: background-size 200ms var(--ease-out);
+  }
+  .site-nav a.site-nav__link:hover { background-size: 100% 2px; }
+  .site-nav :global(.site-nav__link:focus-visible) { outline: 3px solid var(--color-focus-light); outline-offset: 2px; transition: none; }
+
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+  .site-header__phone {
+    display: none;
+    font: 600 1.0625rem/1 var(--font-body);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.85rem 0.4rem;
+    border-radius: var(--radius);
+  }
+  .site-header__phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .site-header__phone:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 2px; }
+
+  .hchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: 600 0.9375rem/1 var(--font-body);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  }
+  .hchip:hover { background: var(--color-primary); color: var(--color-on-primary); }
+  .hchip:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 3px; transition: none; }
+  .hchip--bot { background: var(--color-primary); color: var(--color-on-primary); }
+  .hchip--bot:hover { background: var(--color-primary-hover); }
+  .site-header__actions > .hchip:not(.hchip--call) { display: none; }
+
+  .lang { display: none; align-items: center; gap: 0.35rem; font: 600 0.875rem/1 var(--font-body); color: var(--color-muted); padding-left: var(--space-1); }
+  .lang__current { color: var(--color-text); }
+
+  /* menu (<details>, no JS needed) */
+  .menu { position: static; }
+  .menu > summary { list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu__bars { position: relative; width: 16px; height: 2px; background: currentColor; }
+  .menu__bars::before, .menu__bars::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; background: currentColor; transition: transform 200ms var(--ease-out); }
+  .menu__bars::before { top: -5px; }
+  .menu__bars::after { top: 5px; }
+  .menu[open] .menu__bars { background: transparent; }
+  .menu[open] .menu__bars::before { transform: translateY(5px) rotate(45deg); }
+  .menu[open] .menu__bars::after { transform: translateY(-5px) rotate(-45deg); }
+  .menu__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--space-3) var(--space) var(--space-5);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .menu__list { list-style: none; margin: 0; padding: 0; }
+  .menu__list li + li { border-top: 1px solid var(--color-line); }
+  .menu :global(.menu__link) {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font: 800 2rem/1 var(--font-display);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .menu :global(.menu__link:focus-visible) { outline: 3px solid var(--color-focus-light); outline-offset: 2px; }
+  .menu__channels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin-top: var(--space-3); }
+  .menu__phone { flex-basis: 100%; font: 800 2.25rem/1.1 var(--font-display); color: var(--color-primary); text-decoration: none; padding-block: 0.4rem; white-space: nowrap; }
+  .menu__phone:focus-visible { outline: 3px solid var(--color-focus-light); outline-offset: 2px; }
+  .menu__lang { margin: var(--space-3) 0 0; font-size: var(--fs-small); color: var(--color-muted); }
+
+  @media (max-width: 379px) {
+    .site-header__bar { gap: var(--space-1); }
+    .site-header__logo img { height: 34px; }
+    .hchip { padding-inline: 0.6rem; font-size: 0.875rem; gap: 0.35rem; }
+  }
+  @media (min-width: 768px) {
+    .site-header__phone { display: inline-block; }
+    .site-header__actions > .hchip:not(.hchip--call) { display: inline-flex; }
+    .hchip--call { display: none; }
+  }
+  @media (min-width: 1440px) { .site-nav__list { gap: var(--space-3); } }
+  @media (min-width: 1360px) {
+    .site-nav { display: block; }
+    .menu { display: none; }
+    .lang { display: inline-flex; }
+  }
+</style>
